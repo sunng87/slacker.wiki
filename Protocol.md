@@ -10,7 +10,7 @@ Request packet is sent from client to server when client issues a function call.
 * int8 (packet type, constant **0**)
 * int8 (content type, **0** for carbonite, **1** for json)
 * uint16 (function name length)
-* string (function name)
+* string (function name, UTF8)
 * uint32 (content length)
 * encoded arguments (content, carbonite bytes or json string)
 
