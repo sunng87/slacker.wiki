@@ -2,4 +2,4 @@ Slacker is an RPC framework build by clojure and designed for clojure.
 
 Here you can find detailed information about slacker and the project.
 
-If you are going to write a slacker compatible client/server, here is Slacker's [Protocol][Protocol].
+If you are going to write a slacker compatible client/server, here is Slacker's [[Protocol]].
