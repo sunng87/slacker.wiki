@@ -10,6 +10,46 @@ Slacker ships some predefined interceptors which is common used.
 
 (To be added)
 
+## Using interceptors
+
+To add interceptors, using the option `:interceptors ` when you start slacker server.
+
+``` clojure
+(start-slacker-server (the-ns 'slapi) 2104
+  :interceptors logging-interceptor)
+```
+
+If you have multiple interceptors, you should combine them with macro `slacker.interceptor/interceptors`.
+
+``` clojure
+(start-slacker-server (the-ns 'slapi) 2104
+  :interceptors (interceptors logging-interceptor another-interceptor))
+```
+
+## Write your own
+
+You are encouraged to write interceptors for your own needs. Slacker has two macros `definterceptor` and `definterceptor+` for interceptor development.
+
+A practical example of the usage:
+
+``` clojure
+(definterceptor logging-interceptor
+  :before (fn [req] (println (str "calling " (:fname req))) req)
+  :after (fn [req] (println (str "called " (:fname req))) req))
+```
+
+Currently, there are two stages `:before` and `:after` to intercept the request processing. You can define interceptor for both of them or either one. 
+
+`definterceptor+` allows you to use arguments to configure interceptors when using it. A code example:
+``` clojure
+(definterceptor+ logging-interceptor2 [prefix]
+  :before (fn [req] (println (str prefix "calling " (:fname req))) req)
+  :after (fn [req] (println (str prefix "called " (:fname req))) req))
+
+(start-slacker-server ....  :interceptors (interceptors (logging-interceptor2 "=>>")))
+```
+You may have more practical example instead :-)
+
 ## Request data
 
 Attributes of the request object available to interceptors are :
