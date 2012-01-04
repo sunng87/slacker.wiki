@@ -1,6 +1,6 @@
 # Slacker Protocol
 
-This document is for Slacker version 0.3.0, protocol version: **3**.
+This document is for Slacker version 0.4.0, protocol version: **4**.
 
 ## Request Packet
 
@@ -51,4 +51,25 @@ Error packet is sent from server to client when a protocol error found.
 * int8 (error code)
   * `20` protocol version mismatch 
   * `21` invalid packet type
+
+## Inspect Request Packet
+
+An inspect request is sent from clients to server for metadata of functions hosted.
+
+* int8 (protocol version)
+* int8 (packet type, constant **7**)
+* int8 (command code)
+  * `0` get all functions
+  * `1` get metadata of a particular function
+* uint16 (content length)
+* arguments serialized in clj
+
+## Inspect Ack Packet
+
+An inspect response returned from server
+
+* int8 (protocol version)
+* int8 (packet type, constant **8**)
+* uint16 (content length)
+* result data serialized in clj
 
