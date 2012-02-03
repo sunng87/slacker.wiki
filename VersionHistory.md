@@ -1,5 +1,19 @@
 # Version History
 
+## 0.6.0
+
+Release on 2012.2.3
+
+* breaking changes
+  * you have to specify `:remote-ns` in `defn-remote`. A new function `use-remote` is recommended.
+  * `defn-remote-all` is removed
+  * server inspection is a required feature now, `inspect?` option removed from `start-slacker-server`
+* what's new
+  * cluster support
+  * exposing multiple namespaces. 
+  * import a remote namespace on client side: `use-remote`
+  * metadata enhanced in client function facade
+
 ## 0.4.0
 
 Released on 2012.1.4
