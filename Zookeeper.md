@@ -12,14 +12,14 @@ The structure below is created by slacker clustered server (v0.7). Italic text w
   * cluster
     * _example-cluster_
       * functions
-        * _slacker.example.api_
-          * _timestamp_
-          * ...
+         * _slacker.example.api_
+             * _timestamp_
+             * ...
       * namespaces
-        * _slacker.example.api_
-          * _127.0.0.1:2104_
-          * _127.0.0.1:2105_
+         * _slacker.example.api_
+             * _127.0.0.1:2104_
+             * _127.0.0.1:2105_
       * servers
-        * _127.0.0.1:2104_
-        * _127.0.0.1:2105_
+         * _127.0.0.1:2104_
+         * _127.0.0.1:2105_
 
