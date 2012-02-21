@@ -7,8 +7,9 @@ On slacker server, you can configure interceptors to add custom, additional func
 Slacker ships some predefined interceptors which is common used.
 
 * `slacker.interceptors.stats/function-call-stats` is a statistic on how many times each function called via slacker server. The data is exposed via JMX, which you can view with tools like jconsole.
-
-(To be added)
+* `slacker.interceptors.exectime/exectime-stats` summarize call time of most recent 50 calls of each function, and expose via JMX.
+* `slacker.interceptors.slowwatchdog/slow-watch-dog` logs slow function calls and arguments.
+* `slacker.interceptors.logargs/logargs` logs arguments that causes a server side exception.
 
 ## Using interceptors
 
