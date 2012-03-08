@@ -5,8 +5,9 @@ ACL module can be enabled via assigning IP-based rules during Slacker server sta
 Here is the detailed rules the way it works in:
 
 *  All IP are denied by default
-*  If Allow IP-set contains Deny IP-set or the join set of Allow and Deny is not nil ,then the allowed IP-set could be Allow - Deny
-*  If Allow IP-set equals or is contained by Deny IP-set, then allowed-IP is exact Allow IP-set you specifics.
+*  If all IPs specified as `deny` in the rule are contained by IPs specified as `allow`, these IPs in `deny` will still be unaccessable to Slacker Server.
+*  If all IPs specified as `allow` in the rule are contained by IPs specified as `deny`, explicit assginment for `deny` will be ignored
+*  If  IPs specified as `allow` in the rule equals IPs specified as `deny` , explicit assginment for `deny` will be ignored
 
 And Here are some examples
 ``` clojure
