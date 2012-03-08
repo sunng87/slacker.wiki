@@ -8,28 +8,35 @@ Here is the detailed rules the way it works in:
 *  If Allow IP-set contains Deny IP-set or the join set of Allow and Deny is not nil ,then the allowed IP-set could be Allow - Deny
 *  If Allow IP-set equals or is contained by Deny IP-set, then allowed-IP is exact Allow IP-set you specifics.
 
-And Here is some example
+And Here are some examples
 ``` clojure
+(use 'slacker.acl)
+
+;;Any IP within 192.168.1.* and 192.168.100.* is allowed except 192.168.1.10
 (defrules myrules
-      (deny ["192.168.1.10"])
-      (allow ["192.168.1.*" "192.168.100.*"]))
-;Which means any IP within 192.168.1.* and 192.168.100.* is allowed except 192.168.1.10
- (defrules lightrules
-      (deny :all)
-      (allow :all))
+  (deny ["192.168.1.10"])
+  (allow ["192.168.1.*" "192.168.100.*"]))
+
 ;All IP is allowed 
-(defrules darkrules
-      (deny ["192.168.1.10"])
-      (allow ["192.168.1.10"]))
+(defrules lightrules
+  (deny :all)
+  (allow :all))
+
 ;Only 192.168.1.10 is allowed
-(defrules emptyrules
-      (deny ["192.168.1.10"]))
+(defrules darkrules
+  (deny ["192.168.1.10"])
+  (allow ["192.168.1.10"]))
+
 ;all IP are denied
+(defrules emptyrules
+  (deny ["192.168.1.10"]))
 ```
 
-### Enable ACL 
+### Enable ACL
+ 
 ACL module can be enabled during Slacker server startup.
+
 ``` clojure
 (start-slacker-server (the-ns 'slacker.example.api) 2104
-                        :acl myrules)
+                      :acl myrules)
 ```
