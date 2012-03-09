@@ -9,7 +9,7 @@ Code examples:
 ``` clojure
 (use 'slacker.acl)
 
-;; All IP are allowed by default
+;; All IP are denied by default !
 (defrunles myrules
   )
 
@@ -23,9 +23,9 @@ Code examples:
   (deny ["192.168.1.10"])
   (allow ["192.168.1.*" "192.168.100.*"]))
 
-;All IP is denied 
+;All IP is allowed 
 (defrules myrules
-  (deny :all))
+  (allow :all))
 ```
 
 ### Enable ACL
