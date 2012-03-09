@@ -10,6 +10,8 @@ Code examples:
 (use 'slacker.acl)
 
 ;; All IP are denied by default !
+(defrunles myrules
+  )
 
 ;; If an IP is denied explicitly, whatever it's in an allowed IP segment or not, it will be denied.
 ;; allow IP within 192.168.1.* and 192.168.100.* to access
