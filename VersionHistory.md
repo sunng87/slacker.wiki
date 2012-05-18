@@ -1,5 +1,11 @@
 # Version History
 
+## 0.8.2
+
+Released on 2012.5.18
+
+* completely moved from aleph to link, adapt link 0.3.2, includes upstream changes for reconnect.
+
 ## 0.6.0
 
 Release on 2012.2.3
