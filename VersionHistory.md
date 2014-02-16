@@ -1,5 +1,13 @@
 # Version History
 
+## 0.10.0
+
+Released on 2014.2.16
+
+* Completely based on link 0.5.x, Netty 4
+* Clojure 1.5 and dependencies update
+* Bug fix #14, #15, #16
+
 ## 0.8.2
 
 Released on 2012.5.18
