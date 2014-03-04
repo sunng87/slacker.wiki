@@ -1,5 +1,16 @@
 # Version History
 
+## 0.11.0
+
+Released on 2014.3.4
+
+* **Breaking** async callback function now receives two arguments: `cause` and `result`. You need to check (nil? cause) first to process the result.
+* All slacker clients function will connect to remote server lazily. So no request will be made during your build process.
+* Upstream link fixes for client reconnecting.
+* Fixed critical issue in request map (#19)
+* Added option for periodical ping (#17)
+* Completely removed slingshot, using clojure `ex-info` instead (#20)
+
 ## 0.10.0
 
 Released on 2014.2.16
