@@ -2,7 +2,7 @@
 
 ## 0.12.0
 
-Release on 2014.6.9
+Released on 2014.6.9
 
 * Fixed timeout when using hostname as server addr
 * Fixed `defn-remote` not found in some case
