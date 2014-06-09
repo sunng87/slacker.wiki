@@ -1,5 +1,17 @@
 # Version History
 
+## 0.12.0
+
+Release on 2014.6.9
+
+* Fixed timeout when using hostname as server addr
+* Fixed `defn-remote` not found in some case
+* Added local namespace option in `use-remote`
+* Rewrite `slacker-client-factory`, API stays unchanged
+* `:nippy` content type
+* Removed some built-in interceptors to keep dependency tree clean
+* Clojure 1.6 and Link 0.6.9
+
 ## 0.11.0
 
 Released on 2014.3.4
