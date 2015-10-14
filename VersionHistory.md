@@ -1,5 +1,14 @@
 # Version History
 
+## 0.13.0
+
+Release on 2015.10.13
+
+* Application-managed thread pool, fixed head-of-line block in netty thread pool
+* Plug-able serializers
+* Interrupt command to release a thread from pool
+* Improved support for hostname
+
 ## 0.12.0
 
 Released on 2014.6.9
